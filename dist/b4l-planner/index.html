@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muj Beats plan</title>
+    <link rel="stylesheet" href="styles.css?v=20260611-scroll-plan" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">Beats for Love 2026</p>
+        <h1>Muj Beats plan</h1>
+      </div>
+      <p class="saved-count" id="savedCount">0 ulozeno</p>
+    </header>
+
+    <nav class="app-nav" id="viewTabs" aria-label="Hlavni pohled">
+      <button class="view-tab active" type="button" data-view="lineup">Harmonogram</button>
+      <button class="view-tab" type="button" data-view="plan">Muj plan</button>
+    </nav>
+
+    <main class="app-layout">
+      <section class="view-panel lineup-view" id="lineupView">
+        <div class="main-stack">
+        <section class="panel timetable-panel" aria-labelledby="timetableTitle">
+          <div class="panel-heading">
+            <div class="panel-title">
+              <p class="eyebrow">Lineup</p>
+              <h2 id="timetableTitle">Harmonogram interpretů</h2>
+            </div>
+            <p class="lineup-count" id="lineupCount">0 setu</p>
+          </div>
+
+          <div class="lineup-tools">
+            <div class="day-tabs" id="dayTabs"></div>
+            <label>
+              Interpret / stage
+              <input id="searchInput" type="search" placeholder="napr. Calvin Harris" />
+            </label>
+            <label>
+              Stage
+              <select id="stageFilter"></select>
+            </label>
+          </div>
+
+          <div class="stage-scroll-control" id="stageScrollControl">
+            <span>Stage posuvnik</span>
+            <input id="stageScrollRange" type="range" min="0" max="0" value="0" aria-label="Posun harmonogramu mezi stage" />
+          </div>
+
+          <div class="timetable-wrap" id="timetableGrid"></div>
+        </section>
+        </div>
+
+        <aside class="side-stack lineup-side">
+        <section class="panel search-panel" aria-labelledby="searchTitle">
+          <div class="panel-heading">
+            <div class="panel-title">
+              <p class="eyebrow">Vsechny sety</p>
+              <h2 id="searchTitle">Seznam interpretů</h2>
+            </div>
+          </div>
+          <div class="results-list" id="resultsList"></div>
+        </section>
+        </aside>
+      </section>
+
+      <section class="view-panel plan-view" id="planView" hidden>
+        <section class="panel planner-panel" aria-labelledby="plannerTitle">
+          <div class="panel-heading plan-page-heading">
+            <div class="panel-title">
+              <p class="eyebrow">Plan</p>
+              <h2 id="plannerTitle">Muj vyber</h2>
+            </div>
+            <button class="ghost-button" id="clearDayButton" type="button">Vymazat den</button>
+          </div>
+
+          <div class="plan-day-tabs" id="planDayTabs"></div>
+
+          <div class="plan-day-current">
+            <p class="eyebrow">Vybrany den</p>
+            <h2 id="planDayTitle">Středa 1. 7.</h2>
+            <p id="planDaySummary">0 polozek</p>
+          </div>
+
+          <div class="schedule-list" id="scheduleList"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Data: <a href="https://www.b4l.cz/timetable/">oficialni timetable B4L</a>.
+      Plan se uklada jen v tomto prohlizeci.
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
